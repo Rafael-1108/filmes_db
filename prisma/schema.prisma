@@ -6,6 +6,7 @@
 
 generator client {
   provider = "prisma-client"
+  output   = "../src/generated"
 }
 
 datasource db {
@@ -14,17 +15,17 @@ datasource db {
 }
 
 model filmesTerror {
-  id              Int      @id @default(autoincrement())
-  titulo          String
-  diretor         String
-  subgenero       String
-  anoLancamento   Int
-  classificacao   String
-  duracao         Int
-  franquia        Boolean  @default(false)
-  sequencia       Int?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id            Int      @id @default(autoincrement())
+  titulo        String
+  diretor       String
+  subgenero     String
+  anoLancamento Int
+  classificacao String
+  duracao       Int
+  franquia      Boolean  @default(false)
+  sequencia     Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   @@map("filmes_terror")
 }
