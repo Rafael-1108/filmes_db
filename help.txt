@@ -1,0 +1,40 @@
+1 - Este comando instala o Prisma CLI e o Prisma Client para seu projeto
+npm install prisma @prisma/client
+
+
+2 - Inicializar Prisma com PostgreSQL
+npx prisma init --datasource-provider postgresql
+
+
+3 - Edite o arquivo .env com seus dados de conexão
+DATABASE_URL="postgresql://postgres:amods@localhost:7777/filmesTerror_db"
+
+
+4 - Criar Schema do Prisma
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Exemplo de modelo
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+5 - Cria as tabelas no banco de dados baseado no schema
+npx prisma migrate dev --name init
+
+
+6 - Gera o cliente TypeScript/JavaScript para usar no seu código
+npx prisma generate

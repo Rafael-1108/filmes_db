@@ -1,0 +1,36 @@
+{
+  "name": "filmes_db",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js",
+    "studio": "npx prisma studio",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rafael-1108/filmes_db.git"
+  },
+  "keywords": [
+    "db",
+    "filmes"
+  ],
+  "author": "Rafael",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Rafael-1108/filmes_db/issues"
+  },
+  "homepage": "https://github.com/Rafael-1108/filmes_db#readme",
+  "dependencies": {
+    "@prisma/client": "^6.18.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  },
+  "devDependencies": {
+    "prisma": "^6.18.0"
+  },
+  "description": ""
+}
